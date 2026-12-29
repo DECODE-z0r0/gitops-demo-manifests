@@ -1,3 +1,8 @@
+cd ~\gitops-demo-manifests
+$content = Get-Content bootstrap.ps1 -Raw
+"`$ErrorActionPreference = 'Stop'`nif (-not (docker info 2>`$null)) { Write-Host 'Docker is not running. Start Docker Desktop first.'; exit 1 }`n" + $content | Set-Content -Encoding ascii bootstrap.ps1
+
+
 Write-Host "1/5 Creating cluster..."
 kind create cluster --name gitops
 
